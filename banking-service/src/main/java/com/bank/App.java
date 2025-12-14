@@ -6,7 +6,7 @@
 /*   By: Younes <Younes@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 15:29:38 by Younes            #+#    #+#             */
-/*   Updated: 2025/12/14 11:44:24 by Younes           ###   ########.fr       */
+/*   Updated: 2025/12/14 11:49:00 by Younes           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ public class App
             } catch (IllegalArgumentException e) {
                 System.err.println("Error: " + e.getMessage());
             }
-
         }
 
         // test with CLI
@@ -42,7 +41,7 @@ public class App
         //     while (running) {
                 
         //         System.out.println("\nEnter a command: DEPOSIT, WITHDRAW, PRINT, EXIT");
-        //         System.out.print("-> ")
+        //         System.out.print("-> ");
         //         String command = scanner.nextLine().trim().toUpperCase();
 
         //         switch (command) {
