@@ -6,7 +6,7 @@
 /*   By: Younes <Younes@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/13 15:30:25 by Younes            #+#    #+#             */
-/*   Updated: 2025/12/13 16:40:47 by Younes           ###   ########.fr       */
+/*   Updated: 2025/12/14 09:12:33 by Younes           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ import java.util.List;
 public class AccountServiceImpl implements AccountService {
 
     private final List<Transaction> transactions = new ArrayList<>();
-    private int maxWidth = 10;
     private int balance = 0;
 
     @Override
@@ -31,7 +30,6 @@ public class AccountServiceImpl implements AccountService {
         }
         balance += amount;
         transactions.add(new Transaction(LocalDate.now(), amount, balance, TransactionCategory.DEPOSIT));
-        maxWidth = Math.max(maxWidth, String.valueOf(amount).length());
     }
 
     @Override
@@ -45,13 +43,12 @@ public class AccountServiceImpl implements AccountService {
         }
         balance -= amount;
         transactions.add(new Transaction(LocalDate.now(), amount, balance, TransactionCategory.WITHDRAW));
-        maxWidth = Math.max(maxWidth, String.valueOf(amount).length());
     }
 
     @Override
     public void printStatement() {
 
-        System.out.printf("%-" + 10 + "s || %-" + maxWidth + "s || %-" + maxWidth + "s%n",
+        System.out.printf("%-" + 10 + "s || %-" + 10 + "s || %-" + 10 + "s%n",
                 "Date", "Amount", "Balance");
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -60,7 +57,7 @@ public class AccountServiceImpl implements AccountService {
 
             Transaction t = transactions.get(i);
 
-            System.out.printf("%-" + 10 + "s || %-" + maxWidth + "s || %-" + maxWidth + "d%n",
+            System.out.printf("%-" + 10 + "s || %-" + 10 + "s || %-" + 10 + "d%n",
                     t.getDate().format(formatter).toString(),
                     t.getCategory() == TransactionCategory.WITHDRAW ? ("-" + t.getAmount()) : t.getAmount(),
                     t.getBalance());
